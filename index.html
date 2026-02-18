@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- ─── META & TITLE ─── -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GameHub Zambia | Premier Gaming Store</title>
+
+    <!-- ─── FONTS ─── -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Oxanium:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ─── ICONS ─── -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- ─── STYLESHEET ─── -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <!-- ─── DECORATIVE BACKGROUND (grid + glow orbs) ─── -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+
+    <!-- ═══════════════════════════════════════
+         NAV
+    ════════════════════════════════════════ -->
+    <nav class="nav" id="nav">
+      <div class="nav-wrap">
+        <!-- Logo -->
+        <a
+          class="logo"
+          href="#"
+          onclick="
+            app.router.navigate('home');
+            return false;
+          "
+        >
+          GAME<span>HUB</span><em>ZM</em>
+        </a>
+
+        <!-- Navigation links -->
+        <ul class="nav-list" id="nav-list">
+          <li>
+            <a
+              href="#"
+              data-page="home"
+              class="nav-active"
+              onclick="
+                app.router.navigate('home');
+                return false;
+              "
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              data-page="consoles"
+              onclick="
+                app.router.navigate('consoles');
+                return false;
+              "
+              >Consoles</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              data-page="games"
+              onclick="
+                app.router.navigate('games');
+                return false;
+              "
+              >Games</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              data-page="chipping"
+              onclick="
+                app.router.navigate('chipping');
+                return false;
+              "
+              >Chipping</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              data-page="about"
+              onclick="
+                app.router.navigate('about');
+                return false;
+              "
+              >About</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              data-page="contact"
+              onclick="
+                app.router.navigate('contact');
+                return false;
+              "
+              >Contact</a
+            >
+          </li>
+        </ul>
+
+        <!-- Cart button + hamburger menu toggle -->
+        <div class="nav-actions">
+          <button
+            class="cart-trigger"
+            onclick="app.cart.toggleCart()"
+            aria-label="Open cart"
+          >
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-badge" id="cart-count">0</span>
+          </button>
+          <button
+            class="hamburger"
+            id="hamburger"
+            onclick="app.ui.toggleMenu()"
+            aria-label="Toggle menu"
+          >
+            <i class="fa-solid fa-bars" id="ham-icon"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════
+         MAIN CONTENT (all pages live here)
+    ════════════════════════════════════════ -->
+    <main id="root">
+      <!-- ═══════════════ HOME ═══════════════ -->
+      <section id="home" class="page active">
+        <!-- Hero banner -->
+        <div class="hero-section">
+          <div class="hero-wrapper">
+            <!-- Hero left: headline + CTA buttons -->
+            <div class="hero-left">
+              <div class="hero-label">
+                <i class="fa-solid fa-location-dot"></i> Lusaka &amp; Kitwe,
+                Zambia
+              </div>
+              <h1 class="hero-heading">
+                Zambia's Premier<br />
+                <span class="text-cyan">Gaming Destination</span>
+              </h1>
+              <p class="hero-body">
+                Consoles, games, and pro modding services — all in one place.
+              </p>
+              <div class="hero-btns">
+                <button
+                  class="btn-primary"
+                  onclick="app.router.navigate('consoles')"
+                >
+                  <i class="fa-solid fa-gamepad"></i> Shop Consoles
+                </button>
+                <button
+                  class="btn-outline"
+                  onclick="app.router.navigate('chipping')"
+                >
+                  <i class="fa-solid fa-screwdriver-wrench"></i> Modding
+                  Services
+                </button>
+              </div>
+            </div>
+
+            <!-- Hero right: decorative animated gamepad icon -->
+            <div class="hero-right">
+              <i class="fa-solid fa-gamepad hero-gamepad"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature highlights grid -->
+        <div class="grid-3 mt-lg">
+          <div class="panel">
+            <div class="panel-icon cyan-icon">
+              <i class="fa-solid fa-gamepad"></i>
+            </div>
+            <h3>Latest Consoles</h3>
+            <p>PS5, Xbox Series X, and Switch OLED available now.</p>
+          </div>
+          <div class="panel">
+            <div class="panel-icon violet-icon">
+              <i class="fa-solid fa-compact-disc"></i>
+            </div>
+            <h3>Huge Library</h3>
+            <p>Over 500+ titles for all platforms.</p>
+          </div>
+          <div class="panel">
+            <div class="panel-icon green-icon">
+              <i class="fa-solid fa-screwdriver-wrench"></i>
+            </div>
+            <h3>Expert Chipping</h3>
+            <p>Unlock your console's full potential.</p>
+          </div>
+        </div>
+
+        <!-- Trust / why choose us grid -->
+        <div class="section-title mt-xl">
+          Why Choose <span class="text-cyan">Us?</span>
+        </div>
+        <div class="grid-3">
+          <div class="panel trust-panel">
+            <i class="fa-solid fa-shield-halved trust-icon cyan-icon"></i>
+            <h4>Proudly Zambian</h4>
+            <p>Local support &amp; warranty</p>
+          </div>
+          <div class="panel trust-panel">
+            <i class="fa-solid fa-bolt trust-icon violet-icon"></i>
+            <h4>Fast Delivery</h4>
+            <p>Lusaka &amp; Copperbelt</p>
+          </div>
+          <div class="panel trust-panel">
+            <i
+              class="fa-solid fa-mobile-screen-button trust-icon green-icon"
+            ></i>
+            <h4>Easy Payment</h4>
+            <p>Mobile Money Accepted</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════ CONSOLES ═══════════════ -->
+      <section id="consoles" class="page hidden">
+        <!-- Page header + brand filter pills -->
+        <div class="page-top">
+          <h2 class="page-heading">
+            Gaming <span class="text-cyan">Consoles</span>
+          </h2>
+          <div class="pill-row" id="console-pills">
+            <button
+              class="pill active"
+              onclick="app.products.filterConsoles('all', event)"
+            >
+              All
+            </button>
+            <button
+              class="pill"
+              onclick="app.products.filterConsoles('PlayStation', event)"
+            >
+              PlayStation
+            </button>
+            <button
+              class="pill"
+              onclick="app.products.filterConsoles('Xbox', event)"
+            >
+              Xbox
+            </button>
+            <button
+              class="pill"
+              onclick="app.products.filterConsoles('Nintendo', event)"
+            >
+              Nintendo
+            </button>
+            <button
+              class="pill"
+              onclick="app.products.filterConsoles('Steam', event)"
+            >
+              Steam
+            </button>
+          </div>
+        </div>
+
+        <!-- Console product cards rendered by JS -->
+        <div class="product-grid" id="consoles-grid"></div>
+      </section>
+
+      <!-- ═══════════════ GAMES ═══════════════ -->
+      <section id="games" class="page hidden">
+        <!-- Page header -->
+        <div class="page-top">
+          <h2 class="page-heading">
+            Game <span class="text-cyan">Library</span>
+          </h2>
+        </div>
+
+        <!-- Filter controls: platform, genre, price -->
+        <div class="filter-panel panel">
+          <div class="filter-item">
+            <label><i class="fa-solid fa-display"></i> Platform</label>
+            <select
+              id="game-platform-filter"
+              onchange="app.products.filterGames()"
+            >
+              <option value="all">All Platforms</option>
+              <option value="PS5">PS5</option>
+              <option value="PS4">PS4</option>
+              <option value="Xbox Series">Xbox Series</option>
+              <option value="Switch">Switch</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label><i class="fa-solid fa-layer-group"></i> Genre</label>
+            <select
+              id="game-genre-filter"
+              onchange="app.products.filterGames()"
+            >
+              <option value="all">All Genres</option>
+              <option value="Action">Action</option>
+              <option value="Sports">Sports</option>
+              <option value="Racing">Racing</option>
+              <option value="RPG">RPG</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label><i class="fa-solid fa-tag"></i> Price</label>
+            <select
+              id="game-price-filter"
+              onchange="app.products.filterGames()"
+            >
+              <option value="100000">Any Price</option>
+              <option value="500">Under K500</option>
+              <option value="1000">K500 – K1000</option>
+              <option value="1001">Over K1000</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Game product cards rendered by JS -->
+        <div class="product-grid" id="games-grid"></div>
+      </section>
+
+      <!-- ═══════════════ CHIPPING / MODDING ═══════════════ -->
+      <section id="chipping" class="page hidden">
+        <!-- Page header -->
+        <div class="page-top">
+          <h2 class="page-heading">
+            Modding &amp; <span class="text-cyan">Chipping</span>
+          </h2>
+        </div>
+
+        <!-- Services info + booking form -->
+        <div class="two-col">
+          <!-- Service price list + disclaimer -->
+          <div class="panel service-panel">
+            <h3><i class="fa-solid fa-microchip"></i> Unlock Your Console</h3>
+            <p class="muted-text">
+              We offer professional jailbreaking, RGH, and modding services.
+              Play backups, homebrew, and emulators safely.
+            </p>
+            <ul class="price-list">
+              <li>
+                <span>PS4 Jailbreak <small>(FW 9.00 or lower)</small></span>
+                <span class="price-badge">K800</span>
+              </li>
+              <li>
+                <span>PS3 Jailbreak <small>(CFW/HEN)</small></span>
+                <span class="price-badge">K500</span>
+              </li>
+              <li>
+                <span>Xbox 360 RGH/JTAG</span>
+                <span class="price-badge">K650</span>
+              </li>
+              <li>
+                <span>Nintendo Switch Modding</span>
+                <span class="price-badge">K1,200</span>
+              </li>
+              <li>
+                <span>Game Installation <small>(per game)</small></span>
+                <span class="price-badge">K50</span>
+              </li>
+            </ul>
+            <div class="alert-box">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <p>
+                <strong>Disclaimer:</strong> Modding may void official
+                manufacturer warranties. Services are performed at owner's risk.
+              </p>
+            </div>
+          </div>
+
+          <!-- Appointment booking form -->
+          <div class="panel">
+            <h3>
+              <i class="fa-brands fa-whatsapp text-cyan"></i> Book an
+              Appointment
+            </h3>
+            <form
+              onsubmit="app.utils.handleServiceSubmit(event)"
+              class="form-stack"
+            >
+              <div class="field-group">
+                <label>Your Name</label>
+                <input type="text" placeholder="e.g. Chanda Mutale" required />
+              </div>
+              <div class="field-group">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="+260 9XX XXX XXX" required />
+              </div>
+              <div class="field-group">
+                <label>Select Service</label>
+                <select required>
+                  <option value="" disabled selected>
+                    Choose a service...
+                  </option>
+                  <option>PS4 Jailbreak</option>
+                  <option>PS3 Jailbreak</option>
+                  <option>Xbox 360 RGH</option>
+                  <option>Switch Mod</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-primary full-w">
+                <i class="fa-brands fa-whatsapp"></i> Request via WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════ ABOUT ═══════════════ -->
+      <section id="about" class="page hidden">
+        <div class="page-top">
+          <h2 class="page-heading">
+            About <span class="text-cyan">GameHub</span>
+          </h2>
+        </div>
+
+        <!-- Company info + promises -->
+        <div class="panel about-panel">
+          <p>
+            Founded in Lusaka, GameHub Zambia is dedicated to bringing the best
+            of global gaming to Zambia at fair prices.
+          </p>
+          <p>
+            We believe gaming should be accessible to everyone. From the latest
+            next-gen consoles to affordable modding services for legacy
+            hardware, we support the entire gaming community.
+          </p>
+          <div class="divider"></div>
+          <h3>Our Promise</h3>
+          <ul class="promise-list">
+            <li>
+              <i class="fa-solid fa-circle-check text-cyan"></i> Genuine
+              Products
+            </li>
+            <li>
+              <i class="fa-solid fa-circle-check text-cyan"></i> 3-Month
+              Warranty on Pre-owned Consoles
+            </li>
+            <li>
+              <i class="fa-solid fa-circle-check text-cyan"></i> Expert
+              Technical Support
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ═══════════════ CONTACT ═══════════════ -->
+      <section id="contact" class="page hidden">
+        <div class="page-top">
+          <h2 class="page-heading">
+            Contact <span class="text-cyan">Us</span>
+          </h2>
+        </div>
+
+        <!-- Store info + contact form -->
+        <div class="two-col">
+          <!-- Store details -->
+          <div class="panel contact-info-panel">
+            <h3>Visit Our Store</h3>
+            <div class="contact-item">
+              <i class="fa-solid fa-location-dot text-cyan"></i>
+              <div>
+                <strong>Address</strong>
+                <p>Shop 12, Manda Hill Mall<br />Lusaka, Zambia</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-phone text-cyan"></i>
+              <div>
+                <strong>Phone</strong>
+                <p>+260 970 000 000</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-envelope text-cyan"></i>
+              <div>
+                <strong>Email</strong>
+                <p>info@gamehubzambia.com</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fa-regular fa-clock text-cyan"></i>
+              <div>
+                <strong>Hours</strong>
+                <p>Mon–Sat: 09:00 – 18:00<br />Sun: 10:00 – 14:00</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact message form -->
+          <div class="panel">
+            <h3>Send a Message</h3>
+            <form
+              onsubmit="app.utils.handleContactSubmit(event)"
+              class="form-stack"
+            >
+              <div class="field-group">
+                <label>Name</label>
+                <input type="text" placeholder="Your full name" required />
+              </div>
+              <div class="field-group">
+                <label>Email</label>
+                <input type="email" placeholder="you@example.com" required />
+              </div>
+              <div class="field-group">
+                <label>Message</label>
+                <textarea
+                  rows="4"
+                  placeholder="How can we help?"
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn-primary full-w">
+                <i class="fa-solid fa-paper-plane"></i> Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ═══════════════════════════════════════
+         CART MODAL
+    ════════════════════════════════════════ -->
+    <div id="cart-modal" class="modal-overlay hidden">
+      <div class="modal-box" id="cart-box">
+        <div class="modal-header">
+          <span><i class="fa-solid fa-cart-shopping"></i> Your Cart</span>
+          <button class="close-btn" onclick="app.cart.toggleCart()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <!-- Cart items injected by JS -->
+        <div id="cart-items" class="cart-body"></div>
+        <div class="cart-footer">
+          <div class="cart-total">
+            <span>Total</span>
+            <span class="text-cyan fw-700" id="cart-total-amount">K0</span>
+          </div>
+          <button class="btn-primary full-w" onclick="app.cart.checkout()">
+            <i class="fa-brands fa-whatsapp"></i> Checkout on WhatsApp
+          </button>
+          <p class="pay-note">
+            <i class="fa-solid fa-mobile-screen-button"></i> Cash &amp; Mobile
+            Money accepted (Airtel / MTN)
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         PRODUCT DETAIL MODAL
+    ════════════════════════════════════════ -->
+    <div id="product-modal" class="modal-overlay hidden">
+      <div class="modal-box product-modal-box">
+        <button class="close-btn" onclick="app.products.closeModal()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <!-- Product detail content injected by JS -->
+        <div id="product-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- ─── TOAST NOTIFICATION ─── -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- ═══════════════════════════════════════
+         FOOTER
+    ════════════════════════════════════════ -->
+    <footer class="site-footer">
+      <div class="footer-wrap">
+        <div class="footer-logo">GAME<span>HUB</span><em>ZM</em></div>
+        <p class="footer-copy">
+          &copy; 2026 GameHub Zambia. All Rights Reserved.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"
+            ><i class="fa-brands fa-facebook-f"></i
+          ></a>
+          <a href="#" aria-label="Instagram"
+            ><i class="fa-brands fa-instagram"></i
+          ></a>
+          <a href="#" aria-label="WhatsApp"
+            ><i class="fa-brands fa-whatsapp"></i
+          ></a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ─── SCRIPTS ─── -->
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>
